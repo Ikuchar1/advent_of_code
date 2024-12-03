@@ -30,21 +30,14 @@ print(TotalDistance)
 
 similarity = 0
 
-for i in range(len(l1)):
+for val1 in l1:
     count = 0
-    val1 = l1[i]
-    for j in range(len(l2)):
-        val2 = l2[j]
+    for val2 in l2:
         if val2 > val1:
             break
         elif val2 == val1:
             count += 1
-    
     similarity += (val1 * count)
-    
 print(similarity)
-            
 
-for i, val1 in enumerate(l1):
-    for j, val2 in enumerate(l2):
-        continue
+    
