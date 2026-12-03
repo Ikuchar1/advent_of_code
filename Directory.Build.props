@@ -1,0 +1,7 @@
+<Project>
+  <!-- .NET 10 file-based apps (2026/dayNN/*.cs) default to Native AOT publishing,
+       which adds analyzers and slows builds. Turn it off for them only. -->
+  <PropertyGroup Condition="'$(FileBasedProgram)' == 'true'">
+    <PublishAot>false</PublishAot>
+  </PropertyGroup>
+</Project>

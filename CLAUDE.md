@@ -42,7 +42,9 @@ Claude does the repetitive setup (day folders, README rows, answers files). I wr
 2025/Day_N/           C# .NET 8 console projects (Program.cs + Day_N.csproj)
 2026/dayNN/           C# .NET 10 file-based apps: part1.cs, part2.cs, answers.txt
 private/YYYY/dayNN/   submodule: puzzle.md, input.txt, example1.txt, example2.txt
+shared/Aoc/           tiny C# library: Aoc.ReadLines(args) / Aoc.ReadText(args) find the Input/Example
 templates/csharp/     part.cs template used by /grab-puzzle
+Directory.Build.props turns off Native AOT (PublishAot) for the 2026 file-based apps
 YYYY/LESSONS.md       one-line lessons from Debriefs
 .claude/skills/       grab-puzzle, debrief
 ```
@@ -51,7 +53,7 @@ After cloning: `git submodule update --init` to get `private/`.
 
 ## How to run
 
-- **2026**: from anywhere, `dotnet run 2026/dayNN/part1.cs` (Input) or `dotnet run 2026/dayNN/part1.cs example` (Example). The file finds `private/2026/dayNN/` from its own location.
+- **2026**: from anywhere, `dotnet run 2026/dayNN/part1.cs` (Input) or `dotnet run 2026/dayNN/part1.cs example` (Example). `Aoc.ReadLines(args)` (from `#:project ../../shared/Aoc`) finds `private/2026/dayNN/` from the file's location; `part2*.cs` reads `example2.txt`, everything else `example1.txt`.
 - **2025**: `cd 2025/Day_N && dotnet run` (reads `input/actual.txt` or `input/test.txt` relative to the current folder; run from the day's folder).
 - **2024**: `cd 2024 && python3 dayN.py` (reads `input.txt`, `day2.txt`, `day3input.txt` from `2024/`).
 

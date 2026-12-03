@@ -22,6 +22,48 @@ Hand-written solutions to [Advent of Code](https://adventofcode.com) — Python 
 ## Progress
 
 <!-- AOC TILES BEGIN -->
+<h1 align="center">
+  2025 - 15 ⭐ - Smalltalk
+</h1>
+<a href="2025/Day_1/Program.cs">
+  <img src=".aoc_tiles/tiles/2025/01.png" width="203px">
+</a>
+<a href="2025/Day_2/Program.cs">
+  <img src=".aoc_tiles/tiles/2025/02.png" width="203px">
+</a>
+<a href="2025/Day_3/Program.cs">
+  <img src=".aoc_tiles/tiles/2025/03.png" width="203px">
+</a>
+<a href="2025/Day_4/Program.cs">
+  <img src=".aoc_tiles/tiles/2025/04.png" width="203px">
+</a>
+<a href="2025/Day_5/Program.cs">
+  <img src=".aoc_tiles/tiles/2025/05.png" width="203px">
+</a>
+<a href="2025/Day_6/Program.cs">
+  <img src=".aoc_tiles/tiles/2025/06.png" width="203px">
+</a>
+<a href="2025/Day_7/Program.cs">
+  <img src=".aoc_tiles/tiles/2025/07.png" width="203px">
+</a>
+<a href="2025/Day_8/Program.cs">
+  <img src=".aoc_tiles/tiles/2025/08.png" width="203px">
+</a>
+<a href="2025/Day_9/Program.cs">
+  <img src=".aoc_tiles/tiles/2025/09.png" width="203px">
+</a>
+<h1 align="center">
+  2024 - 6 ⭐ - Python
+</h1>
+<a href="2024/day1.py">
+  <img src=".aoc_tiles/tiles/2024/01.png" width="161px">
+</a>
+<a href="2024/day2.py">
+  <img src=".aoc_tiles/tiles/2024/02.png" width="161px">
+</a>
+<a href="2024/day3.py">
+  <img src=".aoc_tiles/tiles/2024/03.png" width="161px">
+</a>
 <!-- AOC TILES END -->
 
 ## 2026

@@ -26,7 +26,7 @@ Arguments: `$ARGUMENTS` (for example `day 4 part 1`). Year defaults to the curre
 3. Report back in a few lines:
    - Which files were created.
    - Which code block became the Example (the script prints its index, the sentence before it and its first lines) and ask the user to check it against `puzzle.md`.
-   - For Part 2: remind them `part2.cs` still reads `example1.txt`; they switch it to `example2.txt` themselves.
+   - For Part 2: `part2.cs` reads `example2.txt` automatically with `example` (no edit needed).
    - The run command: `dotnet run YYYY/dayNN/partP.cs example` (Example) or without `example` (Input).
 4. Do not summarise or explain the Puzzle text unless asked. Do not start solving.
 

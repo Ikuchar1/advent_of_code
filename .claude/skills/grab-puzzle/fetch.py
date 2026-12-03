@@ -289,7 +289,9 @@ def main():
         if part.exists():
             report.append("part1.cs already exists; left as is.")
         else:
-            shutil.copyfile(TEMPLATE, part)
+            # Fill in the real run command, e.g. "dotnet run 2026/day01/part1.cs".
+            rel = part.relative_to(REPO).as_posix()
+            part.write_text(TEMPLATE.read_text().replace("{{PATH}}", rel))
             report.append(f"Created {part.relative_to(REPO)} from the template.")
     else:
         if arts and not ex2.exists():
@@ -305,8 +307,10 @@ def main():
         if p2.exists():
             report.append("part2.cs already exists; left as is.")
         elif p1.exists():
-            shutil.copyfile(p1, p2)
-            report.append(f"Copied part1.cs -> {p2.relative_to(REPO)} (still reads example1.txt; switch it to example2.txt).")
+            # Exact copy of part1.cs, except the run command in the comments points at part2.cs.
+            rel1, rel2 = p1.relative_to(REPO).as_posix(), p2.relative_to(REPO).as_posix()
+            p2.write_text(p1.read_text().replace(f"dotnet run {rel1}", f"dotnet run {rel2}"))
+            report.append(f"Copied part1.cs -> {p2.relative_to(REPO)} (its `example` run reads example2.txt automatically).")
         else:
             report.append("No part1.cs to copy; part2.cs not created.")
 
