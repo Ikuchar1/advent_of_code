@@ -33,7 +33,7 @@ Claude does the repetitive setup (day folders, README rows, answers files). I wr
 - Never commit Puzzle text, Inputs, Examples or the session cookie (`.aoc-session`) to this public repo. They live in the private submodule `private/` (repo `advent_of_code_private`) or are gitignored.
 - Answers go in `answers.txt` only, never in the README.
 - Never commit build output (`bin/`, `obj/`).
-- Don't commit or push unless I ask.
+- Claude is allowed to commit and push without asking, straight to `main`. When a piece of work is done (a finished Part, a tooling fix, README/answers updates), commit and push it; don't hand me git commands to run. "Push" means everything: the `private/` submodule first, then the updated submodule pointer and the public repo. Never force-push.
 
 ## Layout
 

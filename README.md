@@ -29,7 +29,7 @@ Hand-written solutions to [Advent of Code](https://adventofcode.com) — Python 
   <img src=".aoc_tiles/tiles/2026/01.png" width="203px">
 </a>
 <h1 align="center">
-  2025 - 15 ⭐ - Smalltalk
+  2025 - 18 ⭐ - Smalltalk
 </h1>
 <a href="2025/Day_1/Program.cs">
   <img src=".aoc_tiles/tiles/2025/01.png" width="203px">

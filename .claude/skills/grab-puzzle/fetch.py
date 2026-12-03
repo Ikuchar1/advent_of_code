@@ -3,7 +3,7 @@
 
 Usage (from anywhere):
   python3 .claude/skills/grab-puzzle/fetch.py --day 4 --part 1 [--year 2026]
-  python3 .claude/skills/grab-puzzle/fetch.py --convert page.html   # offline: print Markdown + Example pick
+  python3 .claude/skills/grab-puzzle/fetch.py --convert page.html [--input input.txt]   # offline: print Markdown + Example pick
 
 Python 3 standard library only. Never touches /answer.
 Network etiquette: each URL is requested at most once per run, and only when the
@@ -173,21 +173,77 @@ def pre_candidates(article):
     return found
 
 
-def pick_example(article, exclude=()):
-    """First <pre> after a paragraph mentioning 'example', else the first <pre>."""
-    cands = [c for c in pre_candidates(article) if c[1].strip() not in exclude]
-    for c in cands:
+def inline_candidates(article):
+    """(text, sentence) for each inline <code> in a paragraph mentioning 'example'.
+    Skips <code> holding <em> (those are usually Answers, like a total of 16)."""
+    found = []
+    for p in find_all(article, "p"):
+        sentence = re.sub(r"\s+", " ", text_of(p)).strip()
+        if "example" not in sentence.lower():
+            continue
+        for code in find_all(p, "code"):
+            if not find_all(code, "em"):
+                found.append((text_of(code), sentence))
+    return found
+
+
+def fits_input(text, input_text):
+    """True if text has the Input's shape: every character it uses appears in the
+    Input, and it is one line when the Input is one line (several when several).
+    With no Input to compare against, everything fits."""
+    if input_text is None:
+        return True
+    body = text.strip("\n")
+    if not body.strip():
+        return False
+    one_line_input = len(input_text.strip("\n").splitlines()) == 1
+    one_line_body = len(body.splitlines()) == 1
+    return one_line_input == one_line_body and set(body) - {"\n"} <= set(input_text)
+
+
+def pick_example(article, input_text=None, exclude=()):
+    """Return (description, text, sentence before, fits) or None.
+
+    Preference order, first match wins:
+      1. a <pre> right after a paragraph mentioning 'example' that fits the Input's shape
+      2. inline <code> in a paragraph mentioning 'example' that fits (e.g. "a program of `obbvb`:")
+      3. any <pre> that fits
+      4. old fallback: first <pre> after an 'example' paragraph, else the first <pre> (fits=False)
+    """
+    all_pres = pre_candidates(article)
+    pres = [c for c in all_pres if c[1].strip() not in exclude]
+    inl = [c for c in inline_candidates(article) if c[0].strip() not in exclude]
+
+    def pre_pick(c, fits):
+        return (f"code block {c[0]} of {len(all_pres)}", c[1], c[2], fits)
+
+    for c in pres:
+        if "example" in c[2].lower() and fits_input(c[1], input_text):
+            return pre_pick(c, True)
+    for text, sentence in inl:
+        if fits_input(text, input_text):
+            return ("inline code", text.strip("\n") + "\n", sentence, True)
+    for c in pres:
+        if fits_input(c[1], input_text):
+            return pre_pick(c, True)
+    for c in pres:
         if "example" in c[2].lower():
-            return c, len(cands)
-    return (cands[0], len(cands)) if cands else (None, 0)
+            return pre_pick(c, False)
+    return pre_pick(pres[0], False) if pres else None
 
 
-def describe(pick, total, label):
-    idx, text, before = pick
+def seen_examples(article):
+    """Every candidate text in an article, so Part 2 doesn't re-pick Part 1's Example."""
+    return {c[1].strip() for c in pre_candidates(article)} | {t.strip() for t, _ in inline_candidates(article)}
+
+
+def describe(pick, label):
+    where, text, before, fits = pick
     lines = text.rstrip("\n").splitlines()
     preview = "\n".join("    " + l for l in lines[:4]) + ("\n    ..." if len(lines) > 4 else "")
-    return (f"{label}: picked code block {idx} of {total} ({len(lines)} lines), after the sentence:\n"
-            f"    \"{before[-120:]}\"\n  First lines:\n{preview}")
+    warn = "" if fits else "\n  WARNING: nothing matched the Input's shape; this is a guess, check it."
+    return (f"{label}: picked {where} ({len(lines)} lines), after the sentence:\n"
+            f"    \"{before[-120:]}\"\n  First lines:\n{preview}{warn}")
 
 
 # ---------- network ----------
@@ -226,16 +282,18 @@ def main():
     ap.add_argument("--part", type=int, choices=(1, 2))
     ap.add_argument("--year", type=int, default=datetime.date.today().year)
     ap.add_argument("--convert", metavar="HTML_FILE", help="offline: print Markdown and Example picks")
+    ap.add_argument("--input", metavar="INPUT_FILE", help="with --convert: Input to match Example shape against")
     a = ap.parse_args()
 
     if a.convert:
         arts = articles_of(Path(a.convert).read_text())
+        input_text = Path(a.input).read_text() if a.input else None
         print(to_markdown(arts, "https://example.invalid/day"))
-        p1, n1 = pick_example(arts[0])
-        print("---\n" + (describe(p1, n1, "example1") if p1 else "example1: no code block found"))
+        p1 = pick_example(arts[0], input_text)
+        print("---\n" + (describe(p1, "example1") if p1 else "example1: no code block found"))
         if len(arts) > 1:
-            p2, n2 = pick_example(arts[1], {c[1].strip() for c in pre_candidates(arts[0])})
-            print(describe(p2, n2, "example2") if p2 else "example2: no new Example -> copy of example1")
+            p2 = pick_example(arts[1], input_text, seen_examples(arts[0]))
+            print(describe(p2, "example2") if p2 else "example2: no new Example -> copy of example1")
         return
 
     if not a.day or not a.part:
@@ -277,12 +335,14 @@ def main():
         report.append("input.txt already exists; not re-downloaded.")
 
     ex1, ex2 = data_dir / "example1.txt", data_dir / "example2.txt"
+    # The Input's shape (characters, one line vs many) tells real Examples from diagrams.
+    shape = input_text if input_text is not None else inp.read_text()
     if a.part == 1:
         if arts and not ex1.exists():
-            pick, total = pick_example(arts[0])
+            pick = pick_example(arts[0], shape)
             if pick:
                 ex1.write_text(pick[1])
-                report.append(describe(pick, total, "Wrote example1.txt"))
+                report.append(describe(pick, "Wrote example1.txt"))
             else:
                 report.append("No code block found for example1.txt; create it by hand.")
         part = code_dir / "part1.cs"
@@ -295,11 +355,10 @@ def main():
             report.append(f"Created {part.relative_to(REPO)} from the template.")
     else:
         if arts and not ex2.exists():
-            seen = {c[1].strip() for c in pre_candidates(arts[0])}
-            pick, total = pick_example(arts[1], seen)
-            if pick and "example" in pick[2].lower():
+            pick = pick_example(arts[1], shape, seen_examples(arts[0]))
+            if pick and pick[3] and "example" in pick[2].lower():
                 ex2.write_text(pick[1])
-                report.append(describe(pick, total, "Wrote example2.txt"))
+                report.append(describe(pick, "Wrote example2.txt"))
             elif ex1.exists():
                 shutil.copyfile(ex1, ex2)
                 report.append("No new Example in Part 2; example2.txt is a copy of example1.txt.")
