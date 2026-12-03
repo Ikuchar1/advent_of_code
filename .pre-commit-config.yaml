@@ -1,0 +1,30 @@
+# Install once:  pre-commit install --hook-type post-commit
+# The hook then runs after every commit and amends that commit with the new
+# tiles. Running it by hand (pre-commit run aoc-tiles --hook-stage manual) also
+# amends whatever HEAD is, so don't do that after pushing.
+#
+# Session cookie: aoc_tiles only reads .aoc_tiles/session.cookie (no flag), so
+# link it to the repo's cookie:  ln -s ../.aoc-session .aoc_tiles/session.cookie
+# Without a cookie every day that has a solution file counts as both stars.
+#
+# The default year/day patterns already fit every layout here: the year is the
+# last 20xx in the path and the day is the first standalone 1-2 digit number, so
+# 2024/day1.py, 2025/Day_1/Program.cs and 2026/day01/part1.cs all map correctly.
+# Only tracked .py/.cs files count (no .txt, .csproj or .md).
+repos:
+  - repo: https://github.com/LiquidFun/aoc_tiles
+    rev: 0.7.2
+    hooks:
+      - id: aoc-tiles
+        # aoc_tiles 0.7.2 pins pillow 10.4.0, which does not build on Python 3.14
+        # (upstream issue #13), so run the hook on 3.12.
+        language_version: python3.12
+        args:
+          - --theme=aoc
+          - --language-sorting=cs,py
+          # The README badges already show the all-years total.
+          - --show-total-stars-for-all-years=no
+          # Stage the regenerated tiles + README into the commit that triggered the hook.
+          - --auto-add-tiles-to-git=amend
+          # Globs match from the right end of the path, so list each depth.
+          - --exclude-patterns=templates/*,templates/*/*,templates/*/*/*,private/*,private/*/*,private/*/*/*,docs/*,docs/*/*,docs/*/*/*

@@ -9,13 +9,25 @@ __pycache__/
 *.pyc
 .venv/
 
-# Advent of Code puzzle inputs (AoC asks that inputs not be published)
+# Advent of Code Puzzle text, Inputs and Examples (AoC asks that they not be published).
+# The real copies live in the private/ submodule; anything here is a local copy.
 **/input/
 2024/*.txt
 input*.txt
 *input.txt
+puzzle*.md
+example*.txt
+test*.txt
+
+# AoC session cookie, shared by /grab-puzzle and aoc_tiles. Never commit.
+.aoc-session
+
+# aoc_tiles cache (incl. its session.cookie link): keep only the generated tile images
+.aoc_tiles/*
+!.aoc_tiles/tiles/
 
 # OS / IDE
 .DS_Store
 .idea/
 .vscode/
+session.cookie

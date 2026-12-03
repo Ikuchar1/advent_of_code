@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title">
+  <title id="title">Advent of Code</title>
+  <rect width="1200" height="300" rx="12" fill="#0f0f23"/>
+  <g shape-rendering="crispEdges">
+    <rect x="828" y="39" width="3" height="3" fill="#cccccc" opacity="0.25"/>
+    <rect x="1117" y="63" width="3" height="3" fill="#cccccc" opacity="0.4"/>
+    <rect x="138" y="274" width="3" height="3" fill="#cccccc" opacity="0.25"/>
+    <rect x="96" y="59" width="3" height="3" fill="#cccccc" opacity="0.4"/>
+    <rect x="876" y="50" width="3" height="3" fill="#cccccc" opacity="0.25"/>
+    <rect x="477" y="46" width="3" height="3" fill="#cccccc" opacity="0.6"/>
+    <rect x="832" y="40" width="3" height="3" fill="#cccccc" opacity="0.25"/>
+    <rect x="315" y="75" width="3" height="3" fill="#cccccc" opacity="0.6"/>
+    <rect x="782" y="64" width="3" height="3" fill="#cccccc" opacity="0.6"/>
+    <rect x="148" y="45" width="3" height="3" fill="#cccccc" opacity="0.6"/>
+    <rect x="441" y="269" width="3" height="3" fill="#cccccc" opacity="0.6"/>
+    <rect x="1108" y="233" width="3" height="3" fill="#cccccc" opacity="0.4"/>
+    <rect x="519" y="56" width="3" height="3" fill="#cccccc" opacity="0.6"/>
+    <rect x="634" y="283" width="3" height="3" fill="#cccccc" opacity="0.4"/>
+    <rect x="609" y="52" width="3" height="3" fill="#cccccc" opacity="0.25"/>
+    <rect x="1068" y="229" width="3" height="3" fill="#cccccc" opacity="0.25"/>
+    <rect x="1021" y="230" width="3" height="3" fill="#cccccc" opacity="0.25"/>
+    <rect x="1037" y="248" width="3" height="3" fill="#cccccc" opacity="0.25"/>
+    <rect x="990" y="48" width="3" height="3" fill="#cccccc" opacity="0.25"/>
+    <rect x="730" y="26" width="3" height="3" fill="#cccccc" opacity="0.4"/>
+    <rect x="259" y="267" width="3" height="3" fill="#cccccc" opacity="0.25"/>
+    <rect x="198" y="66" width="12" height="12" fill="#ffff66"/>
+    <rect x="186" y="78" width="12" height="12" fill="#ffff66"/>
+    <rect x="198" y="78" width="12" height="12" fill="#ffff66"/>
+    <rect x="210" y="78" width="12" height="12" fill="#ffff66"/>
+    <rect x="198" y="90" width="12" height="12" fill="#ffff66"/>
+    <rect x="198" y="102" width="12" height="12" fill="#009900"/>
+    <rect x="186" y="114" width="12" height="12" fill="#009900"/>
+    <rect x="198" y="114" width="12" height="12" fill="#009900"/>
+    <rect x="210" y="114" width="12" height="12" fill="#009900"/>
+    <rect x="174" y="126" width="12" height="12" fill="#009900"/>
+    <rect x="186" y="126" width="12" height="12" fill="#009900"/>
+    <rect x="198" y="126" width="12" height="12" fill="#ff3b3b"/>
+    <rect x="210" y="126" width="12" height="12" fill="#009900"/>
+    <rect x="222" y="126" width="12" height="12" fill="#009900"/>
+    <rect x="186" y="138" width="12" height="12" fill="#009900"/>
+    <rect x="198" y="138" width="12" height="12" fill="#009900"/>
+    <rect x="210" y="138" width="12" height="12" fill="#009900"/>
+    <rect x="174" y="150" width="12" height="12" fill="#009900"/>
+    <rect x="186" y="150" width="12" height="12" fill="#009900"/>
+    <rect x="198" y="150" width="12" height="12" fill="#009900"/>
+    <rect x="210" y="150" width="12" height="12" fill="#ffff66"/>
+    <rect x="222" y="150" width="12" height="12" fill="#009900"/>
+    <rect x="162" y="162" width="12" height="12" fill="#009900"/>
+    <rect x="174" y="162" width="12" height="12" fill="#5fa8ff"/>
+    <rect x="186" y="162" width="12" height="12" fill="#009900"/>
+    <rect x="198" y="162" width="12" height="12" fill="#009900"/>
+    <rect x="210" y="162" width="12" height="12" fill="#009900"/>
+    <rect x="222" y="162" width="12" height="12" fill="#009900"/>
+    <rect x="234" y="162" width="12" height="12" fill="#009900"/>
+    <rect x="174" y="174" width="12" height="12" fill="#009900"/>
+    <rect x="186" y="174" width="12" height="12" fill="#009900"/>
+    <rect x="198" y="174" width="12" height="12" fill="#009900"/>
+    <rect x="210" y="174" width="12" height="12" fill="#009900"/>
+    <rect x="222" y="174" width="12" height="12" fill="#009900"/>
+    <rect x="162" y="186" width="12" height="12" fill="#009900"/>
+    <rect x="174" y="186" width="12" height="12" fill="#009900"/>
+    <rect x="186" y="186" width="12" height="12" fill="#ffff66"/>
+    <rect x="198" y="186" width="12" height="12" fill="#009900"/>
+    <rect x="210" y="186" width="12" height="12" fill="#009900"/>
+    <rect x="222" y="186" width="12" height="12" fill="#ff3b3b"/>
+    <rect x="234" y="186" width="12" height="12" fill="#009900"/>
+    <rect x="150" y="198" width="12" height="12" fill="#009900"/>
+    <rect x="162" y="198" width="12" height="12" fill="#009900"/>
+    <rect x="174" y="198" width="12" height="12" fill="#009900"/>
+    <rect x="186" y="198" width="12" height="12" fill="#009900"/>
+    <rect x="198" y="198" width="12" height="12" fill="#009900"/>
+    <rect x="210" y="198" width="12" height="12" fill="#5fa8ff"/>
+    <rect x="222" y="198" width="12" height="12" fill="#009900"/>
+    <rect x="234" y="198" width="12" height="12" fill="#009900"/>
+    <rect x="246" y="198" width="12" height="12" fill="#009900"/>
+    <rect x="198" y="210" width="12" height="12" fill="#8a5a2b"/>
+    <rect x="198" y="222" width="12" height="12" fill="#8a5a2b"/>
+    <rect x="114" y="246" width="180" height="4" fill="#333340"/>
+  </g>
+  <g font-family="'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">
+    <text x="360" y="150" font-size="72" font-weight="700" fill="#009900">Advent of Code</text>
+    <text x="362" y="200" font-size="26" fill="#cccccc">hand-written solutions<tspan fill="#ffff66"> *</tspan></text>
+    <text x="362" y="240" font-size="22" fill="#666680">2024 · 2025 · 2026</text>
+  </g>
+</svg>

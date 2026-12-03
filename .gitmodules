@@ -1,0 +1,4 @@
+[submodule "private"]
+	path = private
+	url = https://github.com/Ikuchar1/advent_of_code_private.git
+	branch = main
