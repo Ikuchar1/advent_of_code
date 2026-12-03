@@ -1,1 +1,6 @@
-My attempt of the 2024 advent of code
+# Advent of Code
+
+My Advent of Code solutions, one folder per year.
+
+- `2024/` - Python
+- `2025/` - C# / .NET 8
