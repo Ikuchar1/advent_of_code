@@ -1,0 +1,21 @@
+# .NET build output
+bin/
+obj/
+*.user
+.vs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Advent of Code puzzle inputs (AoC asks that inputs not be published)
+**/input/
+2024/*.txt
+input*.txt
+*input.txt
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
