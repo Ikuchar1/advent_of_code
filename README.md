@@ -7,9 +7,9 @@ Hand-written solutions to [Advent of Code](https://adventofcode.com) — Python 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [Running](#running) · [License](#license)
 
 <!-- BADGES BEGIN: update the values in these URLs after each solved Part -->
-![Total stars](https://img.shields.io/badge/total%20stars-23-ffff66?style=for-the-badge&labelColor=0f0f23&logo=adventofcode&logoColor=ffff66) <!-- badge:total-stars -->
-![2026 stars](https://img.shields.io/badge/2026-2%2F24-ffff66?style=for-the-badge&labelColor=0f0f23&logo=adventofcode&logoColor=ffff66) <!-- badge:current-year -->
-![Last solved](https://img.shields.io/badge/last%20solved-2026%20day%201-009900?style=for-the-badge&labelColor=0f0f23) <!-- badge:last-solved -->
+![Total stars](https://img.shields.io/badge/total%20stars-24-ffff66?style=for-the-badge&labelColor=0f0f23&logo=adventofcode&logoColor=ffff66) <!-- badge:total-stars -->
+![2026 stars](https://img.shields.io/badge/2026-3%2F24-ffff66?style=for-the-badge&labelColor=0f0f23&logo=adventofcode&logoColor=ffff66) <!-- badge:current-year -->
+![Last solved](https://img.shields.io/badge/last%20solved-2026%20day%202-009900?style=for-the-badge&labelColor=0f0f23) <!-- badge:last-solved -->
 <br>
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&labelColor=0f0f23&logo=python&logoColor=white)
 ![C# .NET](https://img.shields.io/badge/C%23-.NET-512BD4?style=for-the-badge&labelColor=0f0f23&logo=dotnet&logoColor=white)
@@ -23,13 +23,16 @@ Hand-written solutions to [Advent of Code](https://adventofcode.com) — Python 
 
 <!-- AOC TILES BEGIN -->
 <h1 align="center">
-  2026 - 2 ⭐ - Smalltalk
+  2026 - 3 ⭐ - Smalltalk
 </h1>
 <a href="2026/day01/part1.cs">
   <img src=".aoc_tiles/tiles/2026/01.png" width="203px">
 </a>
+<a href="2026/day02/part1.cs">
+  <img src=".aoc_tiles/tiles/2026/02.png" width="203px">
+</a>
 <h1 align="center">
-  2025 - 18 ⭐ - Smalltalk
+  2025 - 15 ⭐ - Smalltalk
 </h1>
 <a href="2025/Day_1/Program.cs">
   <img src=".aoc_tiles/tiles/2025/01.png" width="203px">
@@ -75,12 +78,12 @@ Hand-written solutions to [Advent of Code](https://adventofcode.com) — Python 
 ## 2026
 
 <details open>
-<summary><b>2 / 24 ⭐</b> · C# (.NET 10)</summary>
+<summary><b>3 / 24 ⭐</b> · C# (.NET 10)</summary>
 
 | Day | Part 1 | Part 2 | Solution | Technique |
 |:---:|:------:|:------:|----------|-----------|
 | [1](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ | [part1.cs](2026/day01/part1.cs) · [part2.cs](2026/day01/part2.cs) | frequency counting |
-| [2](https://adventofcode.com/2026/day/2) | | | | |
+| [2](https://adventofcode.com/2026/day/2) | ⭐ | | [part1.cs](2026/day02/part1.cs) | wraparound indexing |
 | [3](https://adventofcode.com/2026/day/3) | | | | |
 | [4](https://adventofcode.com/2026/day/4) | | | | |
 | [5](https://adventofcode.com/2026/day/5) | | | | |
