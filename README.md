@@ -7,8 +7,8 @@ Hand-written solutions to [Advent of Code](https://adventofcode.com) — Python 
 [2026](#2026) · [2025](#2025) · [2024](#2024) · [Running](#running) · [License](#license)
 
 <!-- BADGES BEGIN: update the values in these URLs after each solved Part -->
-![Total stars](https://img.shields.io/badge/total%20stars-24-ffff66?style=for-the-badge&labelColor=0f0f23&logo=adventofcode&logoColor=ffff66) <!-- badge:total-stars -->
-![2026 stars](https://img.shields.io/badge/2026-3%2F24-ffff66?style=for-the-badge&labelColor=0f0f23&logo=adventofcode&logoColor=ffff66) <!-- badge:current-year -->
+![Total stars](https://img.shields.io/badge/total%20stars-25-ffff66?style=for-the-badge&labelColor=0f0f23&logo=adventofcode&logoColor=ffff66) <!-- badge:total-stars -->
+![2026 stars](https://img.shields.io/badge/2026-4%2F24-ffff66?style=for-the-badge&labelColor=0f0f23&logo=adventofcode&logoColor=ffff66) <!-- badge:current-year -->
 ![Last solved](https://img.shields.io/badge/last%20solved-2026%20day%202-009900?style=for-the-badge&labelColor=0f0f23) <!-- badge:last-solved -->
 <br>
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&labelColor=0f0f23&logo=python&logoColor=white)
@@ -23,7 +23,7 @@ Hand-written solutions to [Advent of Code](https://adventofcode.com) — Python 
 
 <!-- AOC TILES BEGIN -->
 <h1 align="center">
-  2026 - 3 ⭐ - Smalltalk
+  2026 - 4 ⭐ - Smalltalk
 </h1>
 <a href="2026/day01/part1.cs">
   <img src=".aoc_tiles/tiles/2026/01.png" width="203px">
@@ -78,12 +78,12 @@ Hand-written solutions to [Advent of Code](https://adventofcode.com) — Python 
 ## 2026
 
 <details open>
-<summary><b>3 / 24 ⭐</b> · C# (.NET 10)</summary>
+<summary><b>4 / 24 ⭐</b> · C# (.NET 10)</summary>
 
 | Day | Part 1 | Part 2 | Solution | Technique |
 |:---:|:------:|:------:|----------|-----------|
 | [1](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ | [part1.cs](2026/day01/part1.cs) · [part2.cs](2026/day01/part2.cs) | frequency counting |
-| [2](https://adventofcode.com/2026/day/2) | ⭐ | | [part1.cs](2026/day02/part1.cs) | wraparound indexing |
+| [2](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ | [part1.cs](2026/day02/part1.cs) · [part2.cs](2026/day02/part2.cs) | wraparound indexing, greedy counting |
 | [3](https://adventofcode.com/2026/day/3) | | | | |
 | [4](https://adventofcode.com/2026/day/4) | | | | |
 | [5](https://adventofcode.com/2026/day/5) | | | | |
